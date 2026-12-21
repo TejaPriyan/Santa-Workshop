@@ -1,10 +1,10 @@
 blank_issues_enabled: false
 contact_links:
   - name: Live Demo (Santa's Voxel Workshop)
-    url: https://santa-workshop-wine.vercel.app
+    url: https://santaworkshop.vercel.app
     about: Launch the interactive 3D North Pole simulation directly in your browser.
   - name: Companion Guide & FAQ
-    url: https://santa-workshop-wine.vercel.app/about.html
+    url: https://santaworkshop.vercel.app/about.html
     about: Check keyboard shortcuts, troubleshooting, and frequently asked questions before opening an issue.
   - name: Security Advisories
     url: https://github.com/TejaPriyan/Santa-Workshop/security/advisories
