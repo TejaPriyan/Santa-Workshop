@@ -1,0 +1,187 @@
+# Santa's Voxel Workshop — Full Technical & Feature Reference
+
+> Canonical URL: https://santa-workshop.vercel.app/
+> Companion Guide & FAQ: https://santa-workshop.vercel.app/about.html
+> Repository: https://github.com/TejaPriyan/Santa-Workshop
+> Author: Teja Priyan
+> License: MIT (Copyright 2026 Teja Priyan)
+> Version: 2.0.0
+
+## Overview
+
+Santa's Voxel Workshop is a free, open-source, interactive 3D browser simulation of the North Pole toy factory built with Three.js 0.160.0 and native ES modules — with zero build step, zero runtime npm dependencies, and zero backend servers. The scene runs entirely client-side using procedural voxel geometry, custom GLSL shaders, procedural Web Audio synthesis, and optional offline caching via a Service Worker.
+
+## 1. Nine-Stage Conveyor Production Line
+
+Inside the open-air cutaway workshop (`js/utils.js`, `js/machines.js`, `js/production.js`, `js/workshop.js`), gifts advance smoothly across a continuous looping belt (`BL = 87`, `NSL = 109` seamless wrapped slats with `SLAT_PITCH = BL / NSL`):
+
+1. **Hopper 1 (`h1`)** — feeds base toy components onto the north belt run.
+2. **Hopper 2 (`h2`)** — supplies secondary voxel parts.
+3. **Hammer Press (`ham`)** — oscillating ram and lever press that fastens toy pieces.
+4. **Spray-Paint Booth (`paint`)** — triple-nozzle paint booth with `dt`-scaled particle mist (and occasional paint-spill incidents).
+5. **Assembly Gantry (`asm`)** — robotic twin-finger arm and rod with `dt`-scaled assembly sparks.
+6. **QA Scanner (`qa`)** — sweeping laser scanner gate checking finished toys.
+7. **Boxing Station (`box`)** — dual pistons pack finished toys into gift boxes.
+8. **Wrapping Machine (`wrap`)** — spinning ribbon/paper reel and closing flaps wrap each box.
+9. **Bow Applicator (`bow`)** — mechanical bow arm stamps a decorative bow and emits completion sparkles.
+
+Completed presents exit down a chute onto the loading dock, pass hand-to-hand along a 5-elf bucket brigade, fill the active sleigh sack (default capacity `20` gifts, upgradable in Tycoon Mode), and are hoisted aboard Santa's sleigh by the dockside crane.
+
+## 2. Five Voxel Toy Types
+
+Every gift carries one of 5 procedurally assembled voxel toys (`js/production.js`):
+1. **Robot** — blocky torso, head, eyes, and limbs.
+2. **Teddy Bear** — cozy voxel plush silhouette.
+3. **Race Car** — low chassis, wheels, and cabin.
+4. **Rocket** — fuselage with nose cone, 4 fins, and thruster base.
+5. **Mini-Train** — locomotive cab, roof, smokestack, cowcatcher, and 4 wheels.
+
+## 3. Elves & Aisle Waypoint Routing
+
+`js/elves.js` defines **23 base animated elves**:
+- **18 workshop elves** running feeders, levers, hammers, wrenches, clipboards, wrapping stations, toy corner checks, and patrolling aisles.
+- **5 bucket-brigade chain elves** passing finished presents from the exit chute into the sleigh sack.
+- **Up to 12 additional hireable elves** in Tycoon Mode (`MAX_EXTRA_ELVES = 12`, for **35 elves total**).
+
+When dispatched to respond to a jam or paint spill, `Elf.sendTo` uses orthogonal aisle waypoint routing (`WEST_X = -16.4`, `EAST_X = 8.1`, `AISLE_M1 = -3.7`, `AISLE_M2 = 2.6`, `AISLE_S = 8.1`) so elves walk around conveyor belts and the boxing station instead of clipping through machinery. Leg swing damping is frame-rate independent (`Math.exp(-dt * 14)`).
+
+## 4. Dual Cranes, 2 Sleighs & Takeoff/Landing Cycle
+
+`js/machines.js` and `js/sleigh.js` simulate two cranes (an indoor workshop crane and a dockside loading crane) alongside **2 voxel sleighs**. Each sleigh is pulled by an **8-reindeer team** (4 pairs, with the front-right reindeer as Rudolph with a glowing red nose).
+
+- When a sack fills (or when launched manually via the Events tab / `L` hotkey), the crane hoists the sack onto the waiting sleigh.
+- During takeoff and landing, sparkles emit opposite the sleigh's true 3D velocity vector via `dt`-scaled accumulators.
+- The landing glide slope (`o.y = FY + 95 * Math.pow(w, 1.8)`) comfortably clears the back dock railing at `z = -4` (`y = 6.355` at center, `+3.505m` over rail top `2.85`; minimum full-footprint clearance `+3.046m`) and stays clear of the gantry beam.
+
+## 5. Living North Pole World (`js/world.js`, `js/train.js`)
+
+Surrounding the workshop sits a snowy village enclosed by distant mountains and pine trees (protected from road, pond, track, and landmark overlap by `free(x, z)`):
+- **Looping Toy Train**: locomotive with headlamp glow (`dt`-scaled accumulator), billowing steam smokestack, whistle trigger (`W` hotkey or button), and trailing cars along an elliptical track.
+- **Animated Railroad Level Crossing** at `(0, 45.79)`: timber plank pad, X crossbuck posts, alternating flashing red warning lamps, and dual red/white barrier gates that smoothly lower whenever the locomotive approaches within 24 units.
+- **Frozen Pond Skaters**: 5 animated voxel skaters (3 oval loops, 2 figure-8 loops) gliding on the pond at `(-48, 42)` with leaning turns, swinging arms, fluttering scarves, and `dt`-scaled skate snow spray.
+- **3 Named Landmarks**:
+  - **Santa's Cozy Cottage** `(-36, -6)` — warm windows, red roof, candy-cane porch pillars, smoking chimney, and picket fence.
+  - **Reindeer Stables** `(-34, 15.5)` — open-front timber barn, hay bales, hanging lantern, and fenced paddock.
+  - **North Pole Post Office** `(-14, 29)` — blue/cream facade, gold sign plaque, mailbox, and candy-cane North Pole sign.
+- **Village Details**: snow-capped houses, smoking chimneys, road extending south with street lamps, snowmen, snow drifts, indoor/outdoor Christmas trees, fireplace with animated flames, 4 clock faces, festoon bulb lines with hanging dark cables, and glowing halos matched to bulb colors.
+
+## 6. Dynamic Weather & Time-of-Day System (`js/weather.js`, `js/sky.js`, `js/particles.js`)
+
+Smoothly interpolated linear-RGB weather presets transition with exponential smoothing (`smoothRate = 2.6`) and zero jarring snaps:
+- **`night`** (default): dark-blue zenith, aurora curtains, bright stars (`opacity 0.9`), fog `0x1a2f52` @ `0.003`, warm workshop lights (`lampScale 1.0`).
+- **`twilight`**: warm rose/amber horizon, deep indigo zenith, bright emerging aurora (`1.35×`), long peach/amber low-angle lighting, soft moon glow.
+- **`day`**: crisp Arctic winter daylight with pale cyan sky, warm-white directional sun, faded stars/aurora (`0.0`), light haze (`0.0022`), calmer lamp balance (`0.58×`).
+- **`blizzard`**: stormy slate-blue atmosphere, dense snow fog (`0.0088`), pulsing high-intensity wind gusts, accelerated thicker snow (`11,000` pooled flakes scaled via `uDensity` with smooth cutaway fade around the workshop), flickering greenish aurora veil, and boosted warm interior lamps (`1.28×`).
+
+Includes optional **Auto Cycle** (`180s` continuous loop across `night → twilight → day → blizzard`) and a manual **Time-of-Day slider** (`0..1`). Snow motion uses integrated `uFall`/`uDrift` phases so changing wind speeds never teleport flakes.
+
+## 7. Procedural Web Audio (`js/audio.js`)
+
+All audio is synthesized live with the Web Audio API (zero external MP3/WAV downloads), lazy-initialized on first user gesture (`unlock()`), routed through independent `music`, `ambient`, `sfx`, and `ui` buses into a glue compressor, limiter, and zero-DC soft clipper, with mute/volume persisted in `localStorage`:
+
+- **5 Continuous Ambient Beds**: sparse celesta/music-box holiday melody loop, warm fireplace crackle with ember pops, conveyor hum & slat rhythm, weather-reactive wind bed, and distance-attenuated train chug cadence.
+- **19 Rate-Limited SFX**: `hammer`, `spray`, `asm`, `qa`, `box`, `wrap`, `bow`, `sack`, `jam`, `jamFixed`, `paintSpill`, `cleanDone`, `sleighTakeoff`, `sleighLand`, `trainWhistle`, `click`, `upgrade`, `coin`, `wish`.
+
+## 8. Interactive Incidents
+
+- **Conveyor Jam** (`J` hotkey or Events tab): stops the belt, pops the alarm beacon with pulsing sparks, and sends elves to clear the jam — or click the flashing 3D beacon directly (or press `Fix Active Jam` in Tycoon Mode) to clear it immediately with celebratory sparks and bonus coins.
+- **Paint Spill** (`P` hotkey or Events tab): intensifies paint-booth spray, spawns visible paint splats safely above the floor (`y = FY + 0.015 = 0.265`), and sends elves to mop up until clean.
+
+## 9. Custom Wish Gifts
+
+In the **Wish** tab of the Control Drawer, enter any recipient name (up to 18 characters), pick from 8 festive swatch colors (`Crimson`, `Pine Teal`, `Gold`, `Ice Blue`, `Plum`, `Berry`, `Mint`, `Amber`), and click **Send Gift**. A personalized present spawns at `s = 0` with a floating high-contrast `CanvasTexture` name badge sprite (automatically disposed once delivered or recycled), sparkles, and a magical harp glissando.
+
+## 10. Tycoon Mode
+
+Toggle **Enable Tycoon** in the **Tycoon** tab to play an incremental North Pole management loop persisted in `localStorage` (`voxelWorkshop.tycoon.v1`):
+- Starting state: `150` coins, Level `1`, delivery quota `25`.
+- Earn coins from crafting toys, loading sleighs, fulfilling custom Wishes, and clearing jams.
+- **4 Station Upgrades** (max Level 5 each, cost scales by `1.65×` per level):
+  - **Conveyor Speed** (base `100` coins)
+  - **Hopper Rate** (base `120` coins)
+  - **Paint & Wrap** (base `150` coins)
+  - **Sleigh Capacity** (base `200` coins)
+- **Hire Elf**: adds a helper elf to the floor (`140 + extraElves * 55` coins, up to 12 extra elves).
+- **Quick Fix Jam**: clears active jams directly from the panel or by clicking the 3D flashing beacon.
+
+## 11. Camera Modes, Capture & OBS Overlay
+
+- **23 Cinematic Camera Shots**: automated director sweeps across wide exterior views, workshop stations, follow-gift tracking, crane loading, sleigh takeoff/landing, train chase, crossing, pond skaters, cottage, stables, and post office.
+- **Free-Cam (`OrbitControls`)**: toggle seamlessly (`F` hotkey or button) with jump-free target handoff; reset view anytime (`R` hotkey).
+- **Playback Controls**: Play/Pause (`Space`) and speed pills (`0.5×`, `1×`, `2×`, `4×`).
+- **Capture Tools**: 4K-capped PNG screenshot download and WebM clip recording (`canvas.captureStream(30)` + `MediaRecorder`, gracefully guarded where unsupported).
+- **OBS / Wallpaper Engine Overlay Mode**: append `?mode=overlay` to the URL (or toggle `Overlay Mode` in the Capture tab) to display a minimal stream-friendly view.
+
+## 12. Keyboard Shortcuts
+
+All shortcuts ignore keypresses inside text inputs/textareas/selects and ignore Ctrl/Meta/Alt combinations:
+
+| Key | Action |
+|---|---|
+| `Space` | Pause / resume simulation |
+| `M` | Mute / unmute procedural audio |
+| `H` | Hide / show HUD |
+| `F` | Toggle Director / Free-Cam (`OrbitControls`) |
+| `J` | Trigger conveyor jam |
+| `P` | Trigger paint spill |
+| `L` | Launch sleigh (when waiting at dock) |
+| `W` | Blow toy train steam whistle |
+| `R` | Reset view / return to wide front shot |
+| `1`–`9` | Jump to camera shots 1–9 |
+| `?` | Toggle Control Drawer |
+| `Esc` | Close Control Drawer |
+
+## 13. Architecture (17 ES Modules, Zero Build Step)
+
+- `index.html` — Shell, import map (`three@0.160.0` + `three/addons/`), SEO/OG/Twitter/JSON-LD, global error fallback
+- `about.html` — Companion guide, controls table, architecture summary, and FAQ
+- `css/ui.css` — Retro-monospace frosted-voxel styling, responsive mobile sheet, `prefers-reduced-motion`
+- `js/main.js` — Bootstrap, simulation loop, Tycoon persistence, raycasting, capture, Service Worker registration
+- `js/utils.js` — Math helpers, seeded PRNG, palettes, belt path geometry & station distances (`ST`)
+- `js/renderer.js` — WebGL renderer, DPI-aware resize, widened shadow frustum, `pointLights`, context-loss recovery, lazy optional bloom composer
+- `js/particles.js` — Dirty-range GPU-buffered particle pools (`P`, `PA`), glow halos, integrated snow shader (`11,000` flakes)
+- `js/sky.js` — Dynamic sky dome (`SKY_UNIFORMS_PATCH`), stars, pixel moon, moon halo, 3 aurora curtains
+- `js/weather.js` — Zero-dependency smooth linear-RGB weather & time-of-day controller
+- `js/world.js` — Terrain, mountains, track, level crossing, pond skaters, village houses, 3 landmarks
+- `js/workshop.js` — Cutaway factory structure, stacked boxes, clocks, fireplace, seamless conveyor slats, festoon bulbs & cables
+- `js/machines.js` — Hoppers, press, paint booth, assembly gantry, QA scanner, boxer, wrapper, bow machine, clickable alarm beacon, cranes
+- `js/production.js` — 5 toy builders, belt items, Wish CanvasTexture badges, fallers, dock sack, multipliers
+- `js/elves.js` — 23 base elves + 12 hireable helpers, aisle waypoint routing
+- `js/sleigh.js` — 2 sleighs, 8-reindeer teams (front-right is Rudolph), crane hoist, takeoff/landing trajectories & sparkle trails
+- `js/train.js` — Looping locomotive & cars, whistle steam burst, world position helper
+- `js/incidents.js` — Conveyor jam and paint spill state machines + `fixActiveJam`
+- `js/camera.js` — 23 director shots, landmark registration, OrbitControls handoff
+- `js/audio.js` — Procedural Web Audio engine (5 ambient beds + 19 SFX)
+- `js/ui.js` — Collapsible 5-tab Control Drawer, HUD updates, keyboard shortcuts, toasts
+
+## 14. PWA, Privacy & Browser Requirements
+
+- **Offline Resilience**: `manifest.json` and network-first `sw.js` allow repeat visits and offline launch after initial caching (on `http:`/`https:`).
+- **Privacy**: Zero trackers, zero analytics scripts, zero external API calls besides loading Three.js 0.160.0 from `cdn.jsdelivr.net`. Only mute state, audio volume, and Tycoon Mode save data are written locally to `localStorage`.
+- **Requirements**: Modern desktop or mobile browser supporting WebGL, ES Modules, and Import Maps (Chrome, Edge, Firefox, Safari).
+
+## 15. Frequently Asked Questions
+
+**Q: Is Santa's Voxel Workshop free and open source?**
+A: Yes. It is completely free with no ads or accounts, released under the MIT License at https://github.com/TejaPriyan/Santa-Workshop.
+
+**Q: Does it require Node.js, a bundler, or a build step?**
+A: No. It uses native ES modules and an import map pointing to Three.js 0.160.0 on jsDelivr. Run any static HTTP server (for example `python -m http.server 8765`) or deploy directly to Vercel.
+
+**Q: How do I use it as an OBS stream background or Wallpaper Engine scene?**
+A: Load `https://santa-workshop.vercel.app/?mode=overlay` (or toggle Overlay Mode in the Capture tab) to keep the 3D workshop uncluttered. You can also press `H` to hide the HUD or `M` to mute audio.
+
+**Q: Why is there no sound when the page first loads?**
+A: Browsers block autoplay audio until a user gesture occurs. Click anywhere, press a key, or toggle Mute / open the Control Drawer to lazily unlock the procedural Web Audio engine.
+
+**Q: How do I fix a conveyor jam in Tycoon Mode?**
+A: Click the flashing red alarm beacon directly inside the 3D workshop, or press **Fix Active Jam** in the Tycoon tab.
+
+**Q: Does the simulation work offline?**
+A: Yes, once visited over HTTPS (or localhost), the Service Worker caches core app files for offline resilience using a network-first strategy.
+
+**Q: What data does the app collect?**
+A: None. There are no analytics, cookies, or backend servers. Audio preferences and Tycoon Mode progress stay solely inside your browser's `localStorage`.
+
+**Q: When does the Christmas Eve countdown say "TONIGHT!" vs "MERRY XMAS!"?**
+A: On December 24 it displays `TONIGHT!`, on December 25 it displays `MERRY XMAS!`, and starting December 26 it rolls over automatically to count down to next year's Christmas Eve.

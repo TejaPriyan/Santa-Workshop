@@ -1,0 +1,17 @@
+/* TEAM */
+Creator & Developer: Teja Priyan
+GitHub: https://github.com/TejaPriyan
+Repository: https://github.com/TejaPriyan/Santa-Workshop
+Live Site: https://santa-workshop.vercel.app/
+
+/* THANKS */
+Three.js contributors (0.160.0) — https://threejs.org/
+jsDelivr CDN — https://www.jsdelivr.com/
+Vercel — https://vercel.com/
+
+/* SITE */
+Last update: 2026-12-21
+Language: English
+Standards: HTML5, CSS3, ES Modules, WebGL, Web Audio API, PWA, Schema.org JSON-LD, llms.txt
+License: MIT
+Software: Zero-build static site (no bundler, no runtime dependencies)

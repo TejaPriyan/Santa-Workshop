@@ -1,0 +1,38 @@
+{
+  "name": "santa-voxel-workshop",
+  "version": "2.0.0",
+  "description": "Interactive 3D voxel Santa's Workshop simulation built with Three.js, procedural Web Audio, dynamic Arctic weather, Tycoon Mode, custom Wish gifts, and offline PWA support.",
+  "type": "module",
+  "private": false,
+  "license": "MIT",
+  "author": "Teja Priyan",
+  "homepage": "https://santa-workshop.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TejaPriyan/Santa-Workshop.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TejaPriyan/Santa-Workshop/issues"
+  },
+  "keywords": [
+    "threejs",
+    "webgl",
+    "voxel",
+    "christmas",
+    "santa-workshop",
+    "simulation",
+    "web-audio",
+    "procedural-audio",
+    "pwa",
+    "obs-overlay",
+    "tycoon",
+    "interactive-3d"
+  ],
+  "scripts": {
+    "verify": "node scripts/verify.mjs",
+    "dev": "python -m http.server 8765 --bind 127.0.0.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

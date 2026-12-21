@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Guide, Features &amp; FAQ — Santa's Voxel Workshop</title>
+<meta name="description" content="Complete guide, architecture overview, controls, keyboard shortcuts, Tycoon Mode tips, and FAQ for Santa's Voxel Workshop — a free, open-source Three.js 3D North Pole simulation.">
+<meta name="keywords" content="Santa's Voxel Workshop, Three.js 3D simulation, North Pole toy factory, WebGL Christmas workshop, voxel art, procedural Web Audio, OBS overlay, FAQ">
+<meta name="author" content="Teja Priyan">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#050a18">
+<meta name="color-scheme" content="dark">
+<link rel="canonical" href="https://santa-workshop.vercel.app/about.html">
+<link rel="manifest" href="./manifest.json">
+<link rel="sitemap" type="application/xml" href="./sitemap.xml">
+<link rel="alternate" type="text/plain" title="LLMs Context" href="./llms.txt">
+<link rel="author" href="./humans.txt">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23050a18'/%3E%3Crect x='14' y='26' width='36' height='26' fill='%23e63946'/%3E%3Crect x='29' y='26' width='6' height='26' fill='%23ffd45e'/%3E%3Crect x='14' y='36' width='36' height='6' fill='%23ffd45e'/%3E%3Crect x='20' y='16' width='12' height='10' fill='%23ffd45e'/%3E%3Crect x='32' y='16' width='12' height='10' fill='%23ffd45e'/%3E%3Crect x='22' y='18' width='8' height='6' fill='%23050a18'/%3E%3Crect x='34' y='18' width='8' height='6' fill='%23050a18'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Santa's Voxel Workshop">
+<meta property="og:title" content="Guide, Features &amp; FAQ — Santa's Voxel Workshop">
+<meta property="og:description" content="Explore every feature, keyboard shortcut, weather mode, procedural Web Audio bed, Tycoon upgrade, and architectural module behind Santa's Voxel Workshop.">
+<meta property="og:url" content="https://santa-workshop.vercel.app/about.html">
+<meta property="og:image" content="https://santa-workshop.vercel.app/assets/og-preview.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Santa's Voxel Workshop — 3D North Pole toy factory glowing under the aurora borealis">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Guide, Features &amp; FAQ — Santa's Voxel Workshop">
+<meta name="twitter:description" content="Controls, keyboard shortcuts, architecture, and FAQ for the open-source Three.js North Pole simulation.">
+<meta name="twitter:image" content="https://santa-workshop.vercel.app/assets/og-preview.png">
+<meta name="twitter:image:alt" content="Santa's Voxel Workshop glowing under the aurora borealis">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebPage",
+      "@id": "https://santa-workshop.vercel.app/about.html#webpage",
+      "url": "https://santa-workshop.vercel.app/about.html",
+      "name": "Guide, Features & FAQ — Santa's Voxel Workshop",
+      "description": "Complete guide, architecture overview, controls, keyboard shortcuts, Tycoon Mode tips, and FAQ for Santa's Voxel Workshop.",
+      "inLanguage": "en",
+      "isPartOf": {
+        "@type": "WebSite",
+        "name": "Santa's Voxel Workshop",
+        "url": "https://santa-workshop.vercel.app/"
+      },
+      "author": {
+        "@type": "Person",
+        "name": "Teja Priyan",
+        "url": "https://github.com/TejaPriyan"
+      },
+      "dateModified": "2026-12-21"
+    },
+    {
+      "@type": "BreadcrumbList",
+      "itemListElement": [
+        {
+          "@type": "ListItem",
+          "position": 1,
+          "name": "Santa's Voxel Workshop",
+          "item": "https://santa-workshop.vercel.app/"
+        },
+        {
+          "@type": "ListItem",
+          "position": 2,
+          "name": "Guide & FAQ",
+          "item": "https://santa-workshop.vercel.app/about.html"
+        }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "Is Santa's Voxel Workshop free and open source?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Santa's Voxel Workshop is completely free with no ads or accounts, released under the MIT License at https://github.com/TejaPriyan/Santa-Workshop."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it require a build step or backend server?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. It runs directly from native ES modules and an import map referencing Three.js 0.160.0 on jsDelivr. Any static HTTP server or Vercel hosts it immediately."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is there no audio immediately on page load?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Modern browsers block autoplay audio until a user gesture occurs. Click anywhere, press a key, or toggle Mute / open the Controls drawer to unlock the procedural Web Audio synthesizer."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I send a custom Wish gift?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open the Controls drawer with the top-right pill (or press ?), switch to the Wish tab, enter a recipient name up to 18 characters, choose a ribbon color, and click Send Gift to spawn a labeled present onto the conveyor belt."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I use Santa's Voxel Workshop in OBS or Wallpaper Engine?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open https://santa-workshop.vercel.app/?mode=overlay or toggle Overlay Mode inside the Capture tab. Press H to hide the HUD and M to mute audio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I fix a conveyor jam in Tycoon Mode?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Click the flashing red alarm beacon directly inside the 3D workshop, or press Fix Active Jam in the Tycoon tab to restart the line and collect bonus coins."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does the simulation work offline and respect privacy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Once loaded over HTTPS, the Service Worker caches core files for offline use. There are zero trackers, cookies, or analytics; only audio preferences and Tycoon saves stay inside your browser's localStorage."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  :root {
+    --bg: #050a18;
+    --panel: rgba(10, 18, 38, 0.82);
+    --panel-alt: rgba(14, 24, 50, 0.72);
+    --border: rgba(255, 255, 255, 0.16);
+    --border-strong: rgba(255, 212, 94, 0.45);
+    --text: #eaf3ff;
+    --muted: #9eb4d4;
+    --gold: #ffd45e;
+    --red: #ff6b6b;
+    --cyan: #4cc9f0;
+    --mint: #80ed99;
+    --mono: ui-monospace, "Cascadia Mono", "SFMono-Regular", Menlo, Consolas, "Courier New", monospace;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; color-scheme: dark; }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    font: 14px/1.65 var(--mono);
+    color: var(--text);
+    background:
+      radial-gradient(ellipse 90% 45% at 50% -10%, rgba(27, 255, 138, 0.11), transparent 60%),
+      radial-gradient(ellipse 65% 40% at 85% 5%, rgba(106, 77, 255, 0.12), transparent 55%),
+      linear-gradient(180deg, #060c1f 0%, var(--bg) 38%, #040712 100%);
+  }
+
+  a { color: var(--cyan); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, summary:focus-visible, button:focus-visible {
+    outline: 2px solid var(--gold);
+    outline-offset: 2px;
+  }
+
+  .wrap {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 0 18px 64px;
+  }
+
+  header.top {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(5, 10, 24, 0.88);
+    backdrop-filter: blur(10px);
+    border-bottom: 2px solid var(--border);
+  }
+
+  .top-inner {
+    max-width: 1040px;
+    margin: 0 auto;
+    padding: 12px 18px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+
+  .brand .dot {
+    width: 10px;
+    height: 10px;
+    background: var(--red);
+    box-shadow: 0 0 0 2px var(--gold);
+    display: inline-block;
+  }
+
+  nav.nav {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    flex-wrap: wrap;
+    font-size: 12px;
+    letter-spacing: 0.05em;
+  }
+
+  nav.nav a { color: var(--muted); font-weight: 700; }
+  nav.nav a:hover { color: var(--text); text-decoration: none; }
+
+  .btn-launch {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: var(--red);
+    color: #080d1a !important;
+    font-weight: 800;
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 9px 15px;
+    border: 2px solid var(--gold);
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.55);
+    text-decoration: none !important;
+    transition: transform 0.12s ease, background 0.12s ease;
+  }
+
+  .btn-launch:hover { background: var(--gold); transform: translateY(-1px); }
+
+  .btn-secondary {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    background: rgba(255, 255, 255, 0.06);
+    color: var(--text) !important;
+    font-weight: 700;
+    font-size: 12px;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    padding: 9px 15px;
+    border: 2px solid var(--border);
+    text-decoration: none !important;
+  }
+
+  .btn-secondary:hover { border-color: var(--cyan); color: var(--cyan) !important; }
+
+  .hero {
+    margin-top: 28px;
+    padding: 32px 26px;
+    background: var(--panel);
+    border: 2px solid var(--border);
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.45);
+  }
+
+  .eyebrow {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--mint);
+    margin-bottom: 10px;
+  }
+
+  h1 {
+    margin: 0 0 12px;
+    font-size: clamp(24px, 4vw, 38px);
+    line-height: 1.18;
+    color: var(--gold);
+    text-shadow: 0 2px 0 #000;
+  }
+
+  .lead {
+    margin: 0 0 22px;
+    max-width: 72ch;
+    color: var(--text);
+    font-size: 14px;
+  }
+
+  .cta-row {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 22px;
+  }
+
+  .stat-strip {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 10px;
+    padding-top: 18px;
+    border-top: 1px solid var(--border);
+  }
+
+  .stat {
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    padding: 10px 12px;
+  }
+
+  .stat b {
+    display: block;
+    font-size: 18px;
+    color: var(--gold);
+    line-height: 1.2;
+  }
+
+  .stat span {
+    font-size: 11px;
+    color: var(--muted);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+  }
+
+  section {
+    margin-top: 34px;
+  }
+
+  h2 {
+    margin: 0 0 14px;
+    font-size: 18px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--red);
+    border-left: 4px solid var(--gold);
+    padding-left: 10px;
+  }
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 14px;
+    color: var(--gold);
+    letter-spacing: 0.04em;
+  }
+
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+  }
+
+  .card {
+    background: var(--panel);
+    border: 2px solid var(--border);
+    padding: 16px;
+    box-shadow: 0 0 0 2px rgba(0, 0, 0, 0.35);
+  }
+
+  .card p {
+    margin: 0;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+
+  .tag {
+    display: inline-block;
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 2px 6px;
+    margin-bottom: 8px;
+    background: rgba(76, 201, 240, 0.14);
+    border: 1px solid rgba(76, 201, 240, 0.45);
+    color: var(--cyan);
+  }
+
+  .tag.mint { background: rgba(128, 237, 153, 0.13); border-color: rgba(128, 237, 153, 0.45); color: var(--mint); }
+  .tag.gold { background: rgba(255, 212, 94, 0.13); border-color: rgba(255, 212, 94, 0.45); color: var(--gold); }
+  .tag.red  { background: rgba(255, 107, 107, 0.13); border-color: rgba(255, 107, 107, 0.45); color: var(--red); }
+
+  .pipeline {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    background: var(--panel);
+    border: 2px solid var(--border);
+    padding: 14px;
+  }
+
+  .step {
+    font-size: 12px;
+    padding: 6px 10px;
+    background: var(--panel-alt);
+    border: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .step b { color: var(--cyan); margin-right: 4px; }
+
+  .table-wrap {
+    overflow-x: auto;
+    background: var(--panel);
+    border: 2px solid var(--border);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12.5px;
+  }
+
+  th, td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  th {
+    color: var(--gold);
+    text-transform: uppercase;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    background: rgba(0, 0, 0, 0.25);
+  }
+
+  kbd {
+    display: inline-block;
+    padding: 2px 7px;
+    font: 800 11px/1.3 var(--mono);
+    color: var(--gold);
+    background: #0b142c;
+    border: 1px solid rgba(255, 212, 94, 0.55);
+    box-shadow: 0 2px 0 rgba(0, 0, 0, 0.6);
+  }
+
+  code {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--mint);
+    background: rgba(0, 0, 0, 0.35);
+    padding: 1px 5px;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+  }
+
+  .faq details {
+    background: var(--panel);
+    border: 2px solid var(--border);
+    margin-bottom: 10px;
+    padding: 0;
+  }
+
+  .faq details[open] { border-color: var(--border-strong); }
+
+  .faq summary {
+    cursor: pointer;
+    list-style: none;
+    padding: 13px 16px;
+    font-weight: 700;
+    color: var(--text);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary::after { content: "+"; color: var(--gold); font-size: 16px; font-weight: 800; }
+  .faq details[open] summary::after { content: "−"; color: var(--red); }
+
+  .faq details p {
+    margin: 0;
+    padding: 0 16px 14px;
+    font-size: 12.5px;
+    color: var(--muted);
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
+    padding-top: 12px;
+  }
+
+  .notice {
+    background: var(--panel);
+    border: 2px solid rgba(128, 237, 153, 0.35);
+    padding: 16px;
+    font-size: 12.5px;
+    color: var(--text);
+  }
+
+  footer {
+    margin-top: 44px;
+    padding-top: 20px;
+    border-top: 2px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+    font-size: 12px;
+    color: var(--muted);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .btn-launch { transition: none; }
+    .btn-launch:hover { transform: none; }
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 22px 16px; }
+    th, td { padding: 8px 9px; font-size: 11.5px; }
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="top-inner">
+    <a class="brand" href="./"><span class="dot" aria-hidden="true"></span><span>North Pole Toy Works</span></a>
+    <nav class="nav" aria-label="Primary navigation">
+      <a href="#features">Features</a>
+      <a href="#architecture">Architecture</a>
+      <a href="#controls">Controls</a>
+      <a href="#faq">FAQ</a>
+      <a class="btn-launch" href="./">Launch 3D Workshop</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="hero" aria-labelledby="hero-title">
+    <span class="eyebrow">Open-Source Three.js 3D Simulation · v2.0.0</span>
+    <h1 id="hero-title">Santa's Voxel Workshop</h1>
+    <p class="lead">
+      A zero-build, living 3D North Pole toy factory running directly in your browser. Watch 23+ animated elves craft 5 voxel toy types down a 9-stage conveyor line, load Santa's reindeer sleigh, run a looping toy train past flashing crossing gates, switch dynamic weather moods, send custom labeled Wish gifts, and manage upgrades in Tycoon Mode.
+    </p>
+    <div class="cta-row">
+      <a class="btn-launch" href="./">Launch 3D Workshop</a>
+      <a class="btn-secondary" href="./?mode=overlay">Open OBS Overlay Mode</a>
+      <a class="btn-secondary" href="https://github.com/TejaPriyan/Santa-Workshop" target="_blank" rel="noopener">GitHub Source</a>
+    </div>
+    <div class="stat-strip">
+      <div class="stat"><b>9 Stages</b><span>Conveyor Line</span></div>
+      <div class="stat"><b>5 Toys</b><span>Voxel Recipes</span></div>
+      <div class="stat"><b>23 + 12</b><span>Animated Elves</span></div>
+      <div class="stat"><b>4 Moods</b><span>Weather Cycle</span></div>
+      <div class="stat"><b>23 Shots</b><span>Camera Director</span></div>
+      <div class="stat"><b>19 SFX</b><span>Procedural Audio</span></div>
+    </div>
+  </section>
+
+  <section id="features" aria-labelledby="features-heading">
+    <h2 id="features-heading">Key Features</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="tag">Factory</span>
+        <h3>9-Stage Toy Line &amp; 5 Recipes</h3>
+        <p>Builds robots, teddy bears, race cars, rockets (with nose cone &amp; fins), and mini-trains along a seamless wrapped slat conveyor, then passes boxes down a 5-elf bucket brigade into the sleigh sack.</p>
+      </article>
+      <article class="card">
+        <span class="tag mint">World</span>
+        <h3>Living North Pole Village</h3>
+        <p>Includes a looping toy train, animated railroad crossing with barrier gates and flashing red lamps, 5 figure skaters on a frozen pond, Santa's Cozy Cottage, Reindeer Stables, and the North Pole Post Office.</p>
+      </article>
+      <article class="card">
+        <span class="tag gold">Atmosphere</span>
+        <h3>Dynamic Weather &amp; Time of Day</h3>
+        <p>Smooth linear-RGB transitions between <code>night</code>, <code>twilight</code>, <code>day</code>, and <code>blizzard</code> with aurora curtains, 11,000 pooled snowflakes driven by integrated wind gusts, auto-cycle, and manual time scrubbing.</p>
+      </article>
+      <article class="card">
+        <span class="tag red">Audio</span>
+        <h3>Procedural Web Audio Soundscape</h3>
+        <p>Zero audio downloads. Synthesizes 5 ambient beds (celesta holiday loop, fireplace crackle, conveyor rhythm, wind, distance-attenuated train chug) plus 19 rate-limited SFX with mute &amp; volume saved locally.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Interactive</span>
+        <h3>Custom Wish Gift Badges</h3>
+        <p>Enter a recipient name (up to 18 characters) and pick from 8 ribbon colors in the Wish tab to spawn a personalized gift carrying a floating CanvasTexture name tag down the entire factory line.</p>
+      </article>
+      <article class="card">
+        <span class="tag gold">Game Loop</span>
+        <h3>Tycoon Mode &amp; Click-to-Fix</h3>
+        <p>Earn coins from toys, sleigh loads, wishes, and jam fixes. Buy 4 station upgrades (up to Lv.5), hire up to 12 extra aisle-routed elves, and click the flashing 3D alarm beacon to clear jams immediately.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="pipeline" aria-labelledby="pipeline-heading">
+    <h2 id="pipeline-heading">9-Stage Conveyor Production Line</h2>
+    <div class="pipeline" role="list" aria-label="Production stages">
+      <span class="step" role="listitem"><b>1</b>Hopper 1</span>
+      <span class="step" role="listitem"><b>2</b>Hopper 2</span>
+      <span class="step" role="listitem"><b>3</b>Hammer Press</span>
+      <span class="step" role="listitem"><b>4</b>Paint Booth</span>
+      <span class="step" role="listitem"><b>5</b>Assembly Gantry</span>
+      <span class="step" role="listitem"><b>6</b>QA Scanner</span>
+      <span class="step" role="listitem"><b>7</b>Boxing Station</span>
+      <span class="step" role="listitem"><b>8</b>Wrapping Machine</span>
+      <span class="step" role="listitem"><b>9</b>Bow Applicator</span>
+      <span class="step" role="listitem"><b>→</b>5-Elf Chain</span>
+      <span class="step" role="listitem"><b>→</b>Crane &amp; Sleigh</span>
+    </div>
+  </section>
+
+  <section id="controls" aria-labelledby="controls-heading">
+    <h2 id="controls-heading">Controls &amp; Keyboard Shortcuts</h2>
+    <p style="margin:0 0 12px;color:var(--muted);font-size:12.5px">
+      Click the compact top-right <code>Controls [?]</code> pill to open the 5-tab drawer (<strong>Director</strong>, <strong>Events</strong>, <strong>Wish</strong>, <strong>Tycoon</strong>, <strong>Capture</strong>). Shortcuts are automatically ignored while typing in text inputs.
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Key</th><th>Action</th><th>Notes</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><kbd>Space</kbd></td><td>Pause / Resume</td><td>Freezes simulation and music bed cleanly</td></tr>
+          <tr><td><kbd>M</kbd></td><td>Mute / Unmute</td><td>Persists preference in <code>localStorage</code></td></tr>
+          <tr><td><kbd>H</kbd></td><td>Hide / Show HUD</td><td>Great for clean viewing or recordings</td></tr>
+          <tr><td><kbd>F</kbd></td><td>Toggle Free-Cam</td><td>Jump-free handoff between Director &amp; <code>OrbitControls</code></td></tr>
+          <tr><td><kbd>J</kbd></td><td>Trigger Conveyor Jam</td><td>Click the 3D beacon or Tycoon button to fix</td></tr>
+          <tr><td><kbd>P</kbd></td><td>Trigger Paint Spill</td><td>Spawns floor splats elves rush to clean up</td></tr>
+          <tr><td><kbd>L</kbd></td><td>Launch Sleigh</td><td>Dispatches waiting sleigh pulled by 8 reindeer</td></tr>
+          <tr><td><kbd>W</kbd></td><td>Train Whistle</td><td>Triggers steam puff + synthesized twin-chord whistle</td></tr>
+          <tr><td><kbd>R</kbd></td><td>Reset View</td><td>Returns to wide front shot or default orbit</td></tr>
+          <tr><td><kbd>1</kbd>–<kbd>9</kbd></td><td>Jump to Camera Shot</td><td>Quickly switch across featured director angles</td></tr>
+          <tr><td><kbd>?</kbd></td><td>Toggle Control Drawer</td><td>Expands or collapses the 5-tab toolbar</td></tr>
+          <tr><td><kbd>Esc</kbd></td><td>Close Control Drawer</td><td>Returns focus cleanly to the 3D scene</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="architecture" aria-labelledby="arch-heading">
+    <h2 id="arch-heading">Zero-Build Modular Architecture</h2>
+    <div class="grid">
+      <div class="card">
+        <h3>Core &amp; Rendering</h3>
+        <p><code>js/main.js</code> orchestrates the loop, Tycoon saves, raycasting, and capture. <code>js/renderer.js</code> manages WebGL, DPI resize, widened shadows, context-loss recovery, and lazy optional bloom. <code>js/particles.js</code> uses dirty-range GPU uploads.</p>
+      </div>
+      <div class="card">
+        <h3>World &amp; Atmosphere</h3>
+        <p><code>js/world.js</code> builds terrain, crossing gates, 5 skaters, and 3 landmarks. <code>js/workshop.js</code> builds the cutaway factory, clocks, fireplace, and wrapped belt. <code>js/sky.js</code> &amp; <code>js/weather.js</code> drive smooth day/night/blizzard lighting.</p>
+      </div>
+      <div class="card">
+        <h3>Factory &amp; Actors</h3>
+        <p><code>js/machines.js</code>, <code>js/production.js</code>, <code>js/elves.js</code>, <code>js/sleigh.js</code>, <code>js/train.js</code>, and <code>js/incidents.js</code> simulate all 9 stations, 5 toys, Wish badges, aisle-routed elves, sleigh flights, and incidents.</p>
+      </div>
+      <div class="card">
+        <h3>Camera, Audio &amp; UI</h3>
+        <p><code>js/camera.js</code> drives 23 shots + Free-Cam. <code>js/audio.js</code> synthesizes Web Audio with zero external files. <code>js/ui.js</code> + <code>css/ui.css</code> provide the accessible frosted-voxel HUD. <code>sw.js</code> enables offline caching.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="faq" aria-labelledby="faq-heading">
+    <h2 id="faq-heading">Frequently Asked Questions</h2>
+    <details open>
+      <summary>Is Santa's Voxel Workshop free and open source?</summary>
+      <p>Yes. It is completely free with no ads, logins, or paywalls, published under the MIT License on <a href="https://github.com/TejaPriyan/Santa-Workshop" target="_blank" rel="noopener">GitHub</a>.</p>
+    </details>
+    <details>
+      <summary>Does it require a bundler, Node.js, or a backend server?</summary>
+      <p>No. It uses native ES modules and an import map referencing Three.js <code>0.160.0</code> from jsDelivr. Host it on any static HTTP server (such as <code>python -m http.server 8765</code>) or Vercel.</p>
+    </details>
+    <details>
+      <summary>Why is there no sound when the page first loads?</summary>
+      <p>Modern browsers require a user gesture before unlocking Web Audio playback. Click anywhere, press a key, or toggle Mute / open the Control Drawer to initialize the procedural synthesizer.</p>
+    </details>
+    <details>
+      <summary>How do I send a custom Wish gift?</summary>
+      <p>Open the Control Drawer (<kbd>?</kbd>), select the <strong>Wish</strong> tab, enter a recipient name (max 18 characters), pick a swatch color, and press <strong>Send Gift</strong>. A labeled present immediately enters the conveyor belt with a floating name badge.</p>
+    </details>
+    <details>
+      <summary>How do I use it as an OBS background or Wallpaper Engine scene?</summary>
+      <p>Visit <a href="./?mode=overlay"><code>./?mode=overlay</code></a> (or toggle <strong>Overlay Mode</strong> inside the Capture tab). You can also press <kbd>H</kbd> to hide the HUD and <kbd>M</kbd> to mute audio.</p>
+    </details>
+    <details>
+      <summary>How do I fix a conveyor jam in Tycoon Mode?</summary>
+      <p>Click the flashing red alarm beacon directly inside the 3D workshop, or open the <strong>Tycoon</strong> tab and click <strong>Fix Active Jam</strong> to restart the belt and earn bonus coins.</p>
+    </details>
+    <details>
+      <summary>Does the simulation work offline?</summary>
+      <p>Yes. After the first load over HTTPS (or localhost), the network-first Service Worker (<code>sw.js</code>) caches core application files so repeat visits and offline sessions continue cleanly.</p>
+    </details>
+    <details>
+      <summary>When does the countdown say "TONIGHT!" vs "MERRY XMAS!"?</summary>
+      <p>On December 24 it shows <code>TONIGHT!</code>, on December 25 it shows <code>MERRY XMAS!</code>, and starting December 26 it rolls over automatically to count down to next year's Christmas Eve.</p>
+    </details>
+  </section>
+
+  <section id="privacy" aria-labelledby="privacy-heading">
+    <h2 id="privacy-heading">Privacy &amp; Licensing</h2>
+    <div class="notice">
+      <strong>Zero Tracking, Zero Backend:</strong> Santa's Voxel Workshop includes no analytics scripts, advertising trackers, or cookies. The only external network request loads Three.js <code>0.160.0</code> from <code>cdn.jsdelivr.net</code>. Audio mute/volume settings and Tycoon Mode save data are stored strictly on your device in <code>localStorage</code>.
+      <br><br>
+      Released under the <strong>MIT License</strong> (Copyright &copy; 2026 Teja Priyan). Read the full machine-readable reference in <a href="./llms-full.txt"><code>llms-full.txt</code></a>, inspect the <a href="./llms.txt"><code>llms.txt</code></a> index, or view the <a href="https://github.com/TejaPriyan/Santa-Workshop/blob/main/LICENSE" target="_blank" rel="noopener">LICENSE</a>.
+    </div>
+  </section>
+
+  <footer>
+    <span>Built by <a href="https://github.com/TejaPriyan" target="_blank" rel="noopener">Teja Priyan</a> · MIT License</span>
+    <span>
+      <a href="./">3D Workshop</a> ·
+      <a href="./llms.txt">llms.txt</a> ·
+      <a href="./llms-full.txt">llms-full.txt</a> ·
+      <a href="./sitemap.xml">sitemap.xml</a> ·
+      <a href="./humans.txt">humans.txt</a> ·
+      <a href="./.well-known/security.txt">security.txt</a>
+    </span>
+  </footer>
+</main>
+</body>
+</html>

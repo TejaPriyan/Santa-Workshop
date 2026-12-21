@@ -1,0 +1,43 @@
+name: Feature Request
+description: Suggest a new toy, landmark, weather mode, camera shot, sound effect, or UI improvement.
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Have a festive idea for the North Pole? Tell us about it below!
+  - type: textarea
+    id: problem
+    attributes:
+      label: What would you like to add or improve?
+      description: Describe the feature and how it enhances the workshop experience.
+      placeholder: Describe your idea...
+    validations:
+      required: true
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Toys / Conveyor / Elves
+        - Village / Landmarks / Sleigh / Train
+        - Weather / Lighting / Visuals
+        - Web Audio / Soundscape
+        - Tycoon Mode / Progression
+        - Camera / Controls / Overlay / Capture
+        - Documentation / Accessibility / SEO
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Suggested design or implementation notes (optional)
+      description: Any placement ideas, controls, performance considerations, or examples.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Guidelines
+      options:
+        - label: This feature fits the zero-dependency static architecture (no backend required).
+          required: false

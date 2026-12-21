@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#050a18">
+<meta name="color-scheme" content="dark">
+<title>Santa's Voxel Workshop — Interactive 3D North Pole Simulation</title>
+<meta name="description" content="Explore Santa's Voxel Workshop, an interactive 3D Three.js North Pole simulation featuring a 9-stage toy conveyor line, 23+ animated elves, toy train &amp; level crossing, flying sleigh, dynamic weather &amp; aurora, procedural Web Audio, custom Wish gift tags, Tycoon Mode, and OBS overlay support.">
+<meta name="keywords" content="Santa's Voxel Workshop, 3D Christmas simulation, Three.js voxel art, North Pole factory, interactive WebGL, toy workshop, cozy winter ambient, Tycoon mode, OBS overlay, PWA">
+<meta name="author" content="Teja Priyan">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="application-name" content="Santa's Voxel Workshop">
+<meta name="apple-mobile-web-app-title" content="Toy Works">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="canonical" href="https://santa-workshop.vercel.app/">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Santa's Voxel Workshop">
+<meta property="og:title" content="Santa's Voxel Workshop — Interactive 3D North Pole Simulation">
+<meta property="og:description" content="A cozy, real-time 3D voxel North Pole toy factory with animated elves, conveyor assembly, toy train, ice skaters, flying sleigh, aurora weather cycles, procedural holiday audio, custom Wish gifts, and Tycoon Mode.">
+<meta property="og:url" content="https://santa-workshop.vercel.app/">
+<meta property="og:locale" content="en_US">
+<meta property="og:image" content="https://santa-workshop.vercel.app/assets/og-preview.png">
+<meta property="og:image:secure_url" content="https://santa-workshop.vercel.app/assets/og-preview.png">
+<meta property="og:image:type" content="image/png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Santa's Voxel Workshop glowing beneath emerald and violet northern lights in a snowy North Pole village with toy train and sleigh dock.">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Santa's Voxel Workshop — Interactive 3D North Pole Simulation">
+<meta name="twitter:description" content="Interactive 3D Three.js North Pole factory with animated elves, 5 toy types, train crossing, flying sleigh, weather cycles, Web Audio, Wish gift tags, and Tycoon Mode.">
+<meta name="twitter:image" content="https://santa-workshop.vercel.app/assets/og-preview.png">
+<meta name="twitter:image:alt" content="Santa's Voxel Workshop glowing beneath the northern lights with snowy village cottages, toy train, and sleigh pad.">
+
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23050a18'/%3E%3Crect x='14' y='26' width='36' height='26' fill='%23e63946'/%3E%3Crect x='11' y='20' width='42' height='10' fill='%23ff5463'/%3E%3Crect x='28' y='20' width='8' height='32' fill='%23ffd45e'/%3E%3Crect x='11' y='34' width='42' height='7' fill='%23ffd45e'/%3E%3C/svg%3E">
+<link rel="icon" type="image/png" sizes="192x192" href="./assets/icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="./assets/apple-touch-icon.png">
+<link rel="manifest" href="./manifest.json">
+<link rel="sitemap" type="application/xml" href="./sitemap.xml">
+<link rel="alternate" type="text/plain" title="LLMs Context" href="./llms.txt">
+<link rel="author" href="./humans.txt">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="dns-prefetch" href="https://cdn.jsdelivr.net">
+<link rel="modulepreload" href="./js/main.js">
+<link rel="modulepreload" href="./js/utils.js">
+<link rel="modulepreload" href="./js/renderer.js">
+
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Person",
+      "@id": "https://santa-workshop.vercel.app/#author",
+      "name": "Teja Priyan",
+      "url": "https://github.com/TejaPriyan"
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://santa-workshop.vercel.app/#website",
+      "name": "Santa's Voxel Workshop",
+      "url": "https://santa-workshop.vercel.app/",
+      "description": "An interactive 3D voxel simulation of Santa's North Pole workshop, toy factory, village, train, and flying sleigh built with Three.js.",
+      "inLanguage": "en",
+      "author": { "@id": "https://santa-workshop.vercel.app/#author" }
+    },
+    {
+      "@type": "WebApplication",
+      "@id": "https://santa-workshop.vercel.app/#app",
+      "name": "Santa's Voxel Workshop",
+      "url": "https://santa-workshop.vercel.app/",
+      "description": "Real-time 3D voxel North Pole toy factory featuring a 9-stage conveyor line, 5 toy types, 23+ animated elves, toy train with level crossing, ice skaters, village landmarks, flying sleigh, dynamic weather and aurora cycles, procedural Web Audio soundscape, custom Wish gift tags, Tycoon Mode, Free-Cam orbit controls, capture tools, and OBS overlay support.",
+      "applicationCategory": "GameApplication",
+      "applicationSubCategory": "Interactive 3D Simulation",
+      "operatingSystem": "Any (Web Browser)",
+      "browserRequirements": "Requires WebGL and ES Modules",
+      "inLanguage": "en",
+      "isAccessibleForFree": true,
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      },
+      "image": "https://santa-workshop.vercel.app/assets/og-preview.png",
+      "screenshot": "https://santa-workshop.vercel.app/assets/og-preview.png",
+      "license": "https://opensource.org/licenses/MIT",
+      "codeRepository": "https://github.com/TejaPriyan/Santa-Workshop",
+      "author": { "@id": "https://santa-workshop.vercel.app/#author" },
+      "featureList": [
+        "9-stage automated voxel toy conveyor line with hoppers, hammer press, paint booth, assembly gantry, QA scanner, boxing machine, gift wrapper, bow press, and elf bucket-brigade chute",
+        "5 procedurally assembled voxel toy types: robot, teddy bear, race car, rocket, and mini-train",
+        "23+ animated voxel elves with orthogonal aisle waypoint routing plus up to 12 hireable extra helpers",
+        "Indoor gantry crane, outdoor dock crane, and full flying sleigh takeoff and landing cycle with 8 reindeer",
+        "Animated holiday toy train with automated railroad level crossing gates and flashing lights",
+        "Frozen pond with 5 animated figure skaters plus Santa's Cozy Cottage, Reindeer Stables, and North Pole Post Office landmarks",
+        "Smooth interpolated Night, Twilight, Day, and Blizzard weather and aurora lighting modes with optional auto cycle and time-of-day scrub",
+        "Zero-dependency procedural Web Audio API soundscape with 5 ambient beds and 19 rate-limited SFX",
+        "Custom Wish gift tag spawner with floating CanvasTexture recipient name badges",
+        "Optional persisted Tycoon Mode with coins, delivery quotas, level progression, station upgrades, hireable elves, and 3D click-to-fix jam beacons",
+        "Cinematic Director camera with 23 shots seamlessly switching to OrbitControls Free-Cam",
+        "4K-capped PNG screenshot capture, WebM clip recording, and OBS/Wallpaper Engine ?mode=overlay support",
+        "Installable Progressive Web App (PWA) with network-first offline Service Worker"
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://santa-workshop.vercel.app/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is Santa's Voxel Workshop?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Santa's Voxel Workshop is a free, browser-based 3D Three.js simulation of Santa's North Pole toy factory and surrounding village. It runs in real time with a 9-stage conveyor line, 5 toy types, 23+ animated elves, cranes, a toy train with level crossing, ice skaters, a flying sleigh with 8 reindeer, dynamic weather and aurora cycles, and synthesized holiday audio."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What are the camera controls and keyboard shortcuts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Press ? to open or close the Controls drawer, Space to pause or resume, F to toggle between the 23-shot cinematic Director and Free-Cam OrbitControls, R to reset the view, 1-9 to jump between camera shots, M to mute audio, H to hide the HUD, J to trigger a conveyor jam, P for a paint booth spill, L to launch the sleigh, and W to sound the train whistle."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I send a custom Wish gift onto the conveyor belt?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Open the Controls drawer (?), choose the Wish tab, enter a recipient name up to 18 characters, pick one of 8 wrap colors, and click Send Gift. A special present carrying a floating gold-bordered name tag spawns onto the conveyor line and rides through the factory into Santa's sleigh sack."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How does Tycoon Mode work?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Enable Tycoon Mode in the Tycoon tab to earn coins for gifts made, gifts loaded, wishes, sleigh takeoffs, and clearing jams. Complete delivery quotas to level up, upgrade Conveyor Speed, Hopper Rate, Paint & Wrap, and Sleigh Capacity up to level 5, hire up to 12 extra elves, and click the flashing red 3D beacon to fix active jams instantly. Progress is saved locally in your browser."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does Santa's Voxel Workshop have sound and how do I mute it?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. It includes a procedural Web Audio API soundscape with 5 ambient beds (celesta music box, fireplace crackle, conveyor hum, wind/blizzard, and distant train chug) plus 19 SFX. Audio initializes on your first click or keypress to satisfy browser autoplay rules. Press M or use the Mute button and Volume slider in the Director tab to adjust or silence it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I use it as an OBS overlay or Wallpaper Engine background?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Append ?mode=overlay to the URL (or toggle Overlay Mode inside the Capture tab) for a clean, minimal HUD ideal for live streams, OBS browser sources, and desktop wallpapers. The Capture tab also provides 4K-capped PNG screenshots and WebM clip recording."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does it work offline and collect any personal data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "The app is a zero-backend static site with no analytics, trackers, or cookies—only optional localStorage keys for audio mute/volume and Tycoon Mode progress. It includes a PWA manifest and a network-first Service Worker for offline resilience after the first visit (Three.js r160.0 is loaded via jsDelivr import map)."
+          }
+        }
+      ]
+    },
+    {
+      "@type": "HowTo",
+      "@id": "https://santa-workshop.vercel.app/#howto",
+      "name": "How to Explore and Play Santa's Voxel Workshop",
+      "description": "Quick steps to control the 3D scene, trigger events, send labeled Wish gifts, and play Tycoon Mode.",
+      "step": [
+        {
+          "@type": "HowToStep",
+          "name": "Open Controls & Explore Cameras",
+          "text": "Press ? (or click the top-right Controls pill) to open the drawer. Toggle between the cinematic Director camera and Free-Cam OrbitControls (F), or jump between shots using keys 1-9."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Adjust Weather & Audio",
+          "text": "In the Director tab, switch between Night, Twilight, Day, and Blizzard modes, enable Auto Cycle, scrub Time of Day, and adjust or mute (M) the procedural Web Audio soundscape."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Trigger Workshop Events",
+          "text": "Open the Events tab (or press J, P, L, W) to trigger a conveyor jam, paint booth spill, sleigh takeoff, or steam train whistle."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Send a Wish Gift",
+          "text": "Open the Wish tab, enter a recipient name (up to 18 characters), pick a wrap color, and click Send Gift to spawn a labeled present onto the conveyor belt."
+        },
+        {
+          "@type": "HowToStep",
+          "name": "Play Tycoon Mode",
+          "text": "Open the Tycoon tab and click Enable Tycoon to earn coins, clear quotas, upgrade factory stations, hire extra elves, and click the flashing red 3D beacon to fix jams."
+        }
+      ]
+    }
+  ]
+}
+</script>
+
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#04070f}
+  canvas{display:block;position:fixed;left:0;top:0;width:100%;height:100%}
+  .sr-only{position:fixed;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+  #vig{position:fixed;inset:0;pointer-events:none;z-index:2;background:radial-gradient(ellipse at 50% 50%,rgba(0,0,0,0) 56%,rgba(2,4,14,.58) 100%)}
+  #hud{position:fixed;left:14px;top:14px;z-index:5;pointer-events:none;font:700 11px/1.5 ui-monospace,"Courier New",monospace;color:#eaf3ff;background:rgba(6,12,28,.58);border:2px solid rgba(255,255,255,.2);padding:8px 11px 9px;letter-spacing:.07em;box-shadow:0 0 0 2px rgba(0,0,0,.4);min-width:190px;text-shadow:0 1px 0 #000}
+  #hud .t{color:#ff6b6b;font-size:10px;margin-bottom:4px;letter-spacing:.14em}
+  #hud .r{display:flex;justify-content:space-between;gap:16px;white-space:nowrap}
+  #hud b{color:#ffd45e;font-weight:800}
+  #hud .sw{display:inline-block;width:7px;height:7px;margin-right:6px;vertical-align:baseline}
+  #webglError{position:fixed;inset:0;z-index:50;display:none;align-items:center;justify-content:center;background:rgba(4,7,15,.92);color:#eaf3ff;font:700 13px/1.5 ui-monospace,"Courier New",monospace;padding:24px;text-align:center}
+  #webglError .card{max-width:420px;background:#060c1c;border:2px solid rgba(255,107,107,.55);padding:20px 24px;box-shadow:0 12px 40px rgba(0,0,0,.6)}
+  #webglError h2{margin:0 0 8px;color:#ff6b6b;font-size:14px;letter-spacing:.12em}
+  #webglError p{margin:0 0 14px;color:#c9d8f0;font-weight:400}
+  #webglError button{background:#e63946;color:#fff;border:0;padding:8px 14px;font:700 12px/1 ui-monospace,"Courier New",monospace;letter-spacing:.08em;cursor:pointer}
+  .noscript-card{position:fixed;inset:0;z-index:60;display:flex;align-items:center;justify-content:center;background:#050a18;color:#eaf3ff;font:14px/1.6 ui-monospace,"Courier New",monospace;padding:24px;text-align:center}
+  .noscript-card > div{max-width:520px;background:#060c1c;border:2px solid rgba(255,212,94,.45);padding:24px 28px}
+  .noscript-card h1{margin:0 0 10px;color:#ffd45e;font-size:18px;letter-spacing:.08em}
+  .noscript-card a{color:#4cc9f0}
+  @media (max-width:520px){#hud{font-size:9px;min-width:150px;padding:6px 8px}}
+</style>
+<link rel="stylesheet" href="./css/ui.css">
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<main class="sr-only">
+  <h1>Santa's Voxel Workshop — Interactive 3D North Pole Simulation</h1>
+  <p>A real-time Three.js voxel simulation of Santa's North Pole toy workshop, surrounding snowy village, toy train, frozen pond skaters, and flying sleigh beneath the northern lights.</p>
+  <h2>Key Features</h2>
+  <ul>
+    <li>9-stage automated toy conveyor line building 5 toy types: robot, teddy bear, race car, rocket, and mini-train.</li>
+    <li>23+ animated voxel elves with aisle waypoint routing, plus up to 12 extra hireable elves in Tycoon Mode.</li>
+    <li>Indoor gantry crane, outdoor dock crane, and 8-reindeer sleigh takeoff and landing cycle.</li>
+    <li>Toy train with automated railroad level crossing gates, flashing lights, and steam whistle.</li>
+    <li>Frozen pond with 5 figure skaters, Santa's Cozy Cottage, Reindeer Stables, and North Pole Post Office.</li>
+    <li>Night, Twilight, Day, and Blizzard weather and aurora lighting modes with optional auto cycle.</li>
+    <li>Procedural Web Audio API soundscape (5 ambient beds, 19 SFX) with mute and volume control.</li>
+    <li>Custom Wish gift tags, Tycoon Mode upgrades, Free-Cam OrbitControls, 4K PNG screenshots, WebM recording, and OBS ?mode=overlay mode.</li>
+  </ul>
+  <h2>Keyboard Shortcuts</h2>
+  <p>Space: pause/resume. M: mute. H: hide HUD. F: toggle Free-Cam/Director. R: reset view. J: trigger jam. P: paint spill. L: launch sleigh. W: train whistle. 1-9: jump to shots. ?: toggle Controls drawer.</p>
+  <p><a href="./about.html">Read the full Guide, Architecture Overview, and FAQ</a></p>
+</main>
+<div id="vig"></div>
+<div id="hud">
+  <div class="t">NORTH POLE TOY WORKS</div>
+  <div class="r"><span><i class="sw" style="background:#4cc9f0"></i>MADE</span><b id="hMade">0</b></div>
+  <div class="r"><span><i class="sw" style="background:#80ed99"></i>LOADED</span><b id="hLoad">0</b></div>
+  <div class="r"><span><i class="sw" style="background:#e63946"></i>XMAS EVE</span><b id="hCount">--</b></div>
+</div>
+<div id="webglError" hidden role="alert">
+  <div class="card">
+    <h2>DISPLAY ERROR</h2>
+    <p id="webglErrorMsg">WebGL rendering was interrupted or is unavailable.</p>
+    <button type="button" id="webglReloadBtn">RELOAD</button>
+  </div>
+</div>
+<noscript>
+  <div class="noscript-card">
+    <div>
+      <h1>Santa's Voxel Workshop</h1>
+      <p>JavaScript and WebGL are required to run the interactive 3D North Pole workshop simulation.</p>
+      <p><a href="./about.html">Read the Workshop Guide &amp; FAQ</a></p>
+    </div>
+  </div>
+</noscript>
+<script>
+  (function () {
+    function showBootErr(msg) {
+      var ov = document.getElementById('webglError');
+      var el = document.getElementById('webglErrorMsg');
+      if (el && msg) el.textContent = String(msg);
+      if (ov) { ov.hidden = false; ov.style.display = 'flex'; }
+    }
+    var btn = document.getElementById('webglReloadBtn');
+    if (btn) btn.addEventListener('click', function () { location.reload(); });
+    window.addEventListener('error', function (e) {
+      if (e && (e.message || e.error)) {
+        showBootErr((e.error && e.error.message) || e.message);
+      }
+    });
+    window.addEventListener('unhandledrejection', function (e) {
+      var r = e && e.reason;
+      showBootErr((r && r.message) || r || 'Unhandled startup error');
+    });
+  })();
+</script>
+<script type="module" src="./js/main.js"></script>
+</body>
+</html>

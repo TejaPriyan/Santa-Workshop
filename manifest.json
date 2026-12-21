@@ -1,0 +1,44 @@
+{
+  "id": "./",
+  "name": "Santa's Voxel Workshop",
+  "short_name": "Toy Works",
+  "description": "An interactive 3D voxel simulation of Santa's North Pole workshop, toy factory, village, train, and flying sleigh.",
+  "lang": "en",
+  "dir": "ltr",
+  "categories": ["entertainment", "games", "graphics"],
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#050a18",
+  "theme_color": "#050a18",
+  "icons": [
+    {
+      "src": "./assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='28' fill='%23050a18'/%3E%3Crect x='22' y='22' width='148' height='148' rx='16' fill='%230c1836' stroke='%23ffd45e' stroke-width='6'/%3E%3Crect x='54' y='84' width='84' height='62' fill='%23e63946'/%3E%3Crect x='48' y='70' width='96' height='22' fill='%23ff5463'/%3E%3Crect x='86' y='70' width='20' height='76' fill='%23ffd45e'/%3E%3Crect x='48' y='104' width='96' height='16' fill='%23ffd45e'/%3E%3Crect x='72' y='48' width='22' height='22' fill='%23ffd45e'/%3E%3Crect x='98' y='48' width='22' height='22' fill='%23ffd45e'/%3E%3Crect x='88' y='52' width='16' height='18' fill='%23fff2b2'/%3E%3C/svg%3E",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "./assets/og-preview.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Santa's Voxel Workshop glowing beneath the northern lights with snowy village cottages, toy train, and sleigh pad."
+    }
+  ]
+}

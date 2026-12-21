@@ -1,0 +1,57 @@
+name: Bug Report
+description: Report a rendering, audio, simulation, or UI bug in Santa's Voxel Workshop.
+title: "[Bug]: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for helping keep the workshop running smoothly! Please fill out the details below.
+  - type: textarea
+    id: summary
+    attributes:
+      label: What happened?
+      description: Clear description of the bug and what you expected to see.
+      placeholder: Describe the issue...
+    validations:
+      required: true
+  - type: textarea
+    id: repro
+    attributes:
+      label: Steps to reproduce
+      description: Exact steps or keyboard shortcuts to reproduce the problem.
+      placeholder: |
+        1. Open https://santa-workshop.vercel.app/
+        2. Press ...
+        3. Observe ...
+    validations:
+      required: true
+  - type: dropdown
+    id: area
+    attributes:
+      label: Affected area
+      options:
+        - 3D Scene / Rendering
+        - Conveyor / Elves / Toys
+        - Sleigh / Train / Landmarks
+        - Weather / Sky / Snow
+        - Procedural Audio
+        - HUD / Control Drawer / Shortcuts
+        - Wish Gifts / Tycoon Mode
+        - Capture / Screenshot / Video / Overlay
+        - PWA / Offline / Loading
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Browser, OS & device
+      placeholder: "e.g., Chrome 131 on Windows 11, RTX 3060 (144Hz)"
+    validations:
+      required: true
+  - type: textarea
+    id: logs
+    attributes:
+      label: Console errors or screenshots (optional)
+      description: Paste any browser DevTools console output or drag-and-drop screenshots here.
+      render: text
