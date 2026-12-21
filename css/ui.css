@@ -112,6 +112,10 @@
   display: none;
 }
 
+.sw-chip[hidden] {
+  display: none;
+}
+
 .sw-chip {
   display: inline-flex;
   align-items: center;

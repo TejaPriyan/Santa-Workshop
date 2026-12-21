@@ -1,4 +1,4 @@
-const CACHE_NAME = 'voxel-workshop-v3';
+const CACHE_NAME = 'voxel-workshop-v4';
 const CORE_ASSETS = [
   './',
   './index.html',
