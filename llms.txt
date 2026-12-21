@@ -4,7 +4,7 @@
 
 Santa's Voxel Workshop renders a living winter village around an open-air cutaway workshop: a 9-stage conveyor line crafts 5 voxel toy types, 23+ animated elves patrol and run a bucket brigade to load Santa's sleigh for takeoff, a toy train loops past an animated railroad crossing, skaters glide across a frozen pond, and players can steer cameras, trigger incidents, switch weather/time-of-day moods, send named wish gifts, play Tycoon Mode, or capture screenshots and OBS overlays.
 
-- Live Demo: https://santa-workshop.vercel.app/
+- Live Demo: https://santa-workshop-wine.vercel.app/
 - Source Code: https://github.com/TejaPriyan/Santa-Workshop
 - Author: Teja Priyan (https://github.com/TejaPriyan)
 - License: MIT (https://github.com/TejaPriyan/Santa-Workshop/blob/main/LICENSE)
@@ -25,9 +25,9 @@ Santa's Voxel Workshop renders a living winter village around an open-air cutawa
 
 ## Documentation & Links
 
-- [Launch 3D Simulation](https://santa-workshop.vercel.app/): Full interactive WebGL North Pole workshop
-- [Guide, Architecture & FAQ](https://santa-workshop.vercel.app/about.html): Companion documentation, controls table, and FAQ
-- [Full Technical Reference (llms-full.txt)](https://santa-workshop.vercel.app/llms-full.txt): Exhaustive factual reference for AI answer engines
-- [XML Sitemap](https://santa-workshop.vercel.app/sitemap.xml): Search crawler index
+- [Launch 3D Simulation](https://santa-workshop-wine.vercel.app/): Full interactive WebGL North Pole workshop
+- [Guide, Architecture & FAQ](https://santa-workshop-wine.vercel.app/about.html): Companion documentation, controls table, and FAQ
+- [Full Technical Reference (llms-full.txt)](https://santa-workshop-wine.vercel.app/llms-full.txt): Exhaustive factual reference for AI answer engines
+- [XML Sitemap](https://santa-workshop-wine.vercel.app/sitemap.xml): Search crawler index
 - [GitHub Repository](https://github.com/TejaPriyan/Santa-Workshop): Source code, issues, and contribution guide
 - [MIT License](https://github.com/TejaPriyan/Santa-Workshop/blob/main/LICENSE): Open-source license terms

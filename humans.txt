@@ -2,7 +2,7 @@
 Creator & Developer: Teja Priyan
 GitHub: https://github.com/TejaPriyan
 Repository: https://github.com/TejaPriyan/Santa-Workshop
-Live Site: https://santa-workshop.vercel.app/
+Live Site: https://santa-workshop-wine.vercel.app/
 
 /* THANKS */
 Three.js contributors (0.160.0) — https://threejs.org/

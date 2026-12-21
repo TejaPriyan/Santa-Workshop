@@ -1,7 +1,7 @@
 # Santa's Voxel Workshop — Full Technical & Feature Reference
 
-> Canonical URL: https://santa-workshop.vercel.app/
-> Companion Guide & FAQ: https://santa-workshop.vercel.app/about.html
+> Canonical URL: https://santa-workshop-wine.vercel.app/
+> Companion Guide & FAQ: https://santa-workshop-wine.vercel.app/about.html
 > Repository: https://github.com/TejaPriyan/Santa-Workshop
 > Author: Teja Priyan
 > License: MIT (Copyright 2026 Teja Priyan)
@@ -169,7 +169,7 @@ A: Yes. It is completely free with no ads or accounts, released under the MIT Li
 A: No. It uses native ES modules and an import map pointing to Three.js 0.160.0 on jsDelivr. Run any static HTTP server (for example `python -m http.server 8765`) or deploy directly to Vercel.
 
 **Q: How do I use it as an OBS stream background or Wallpaper Engine scene?**
-A: Load `https://santa-workshop.vercel.app/?mode=overlay` (or toggle Overlay Mode in the Capture tab) to keep the 3D workshop uncluttered. You can also press `H` to hide the HUD or `M` to mute audio.
+A: Load `https://santa-workshop-wine.vercel.app/?mode=overlay` (or toggle Overlay Mode in the Capture tab) to keep the 3D workshop uncluttered. You can also press `H` to hide the HUD or `M` to mute audio.
 
 **Q: Why is there no sound when the page first loads?**
 A: Browsers block autoplay audio until a user gesture occurs. Click anywhere, press a key, or toggle Mute / open the Control Drawer to lazily unlock the procedural Web Audio engine.

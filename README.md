@@ -6,13 +6,13 @@
 
 **An interactive, zero-dependency 3D North Pole simulation built with Three.js, procedural Web Audio, dynamic Arctic weather, Tycoon Mode, custom Wish gifts, and offline PWA support.**
 
-[![Live Demo](https://img.shields.io/badge/Live%20Demo-santa--workshop.vercel.app-ffd45e?style=for-the-badge&logo=vercel&logoColor=050a18)](https://santa-workshop.vercel.app)
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-santa--workshop.vercel.app-ffd45e?style=for-the-badge&logo=vercel&logoColor=050a18)](https://santa-workshop-wine.vercel.app)
 [![License: MIT](https://img.shields.io/badge/License-MIT-80ed99?style=for-the-badge)](LICENSE)
 [![Three.js r160](https://img.shields.io/badge/Three.js-r160.0-4cc9f0?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org/)
 [![CI Verify](https://github.com/TejaPriyan/Santa-Workshop/actions/workflows/ci.yml/badge.svg)](https://github.com/TejaPriyan/Santa-Workshop/actions/workflows/ci.yml)
 [![Zero Dependencies](https://img.shields.io/badge/Runtime%20Deps-0-ff6b6b?style=for-the-badge)](#architecture)
 
-[**Launch Live Demo**](https://santa-workshop.vercel.app) · [**Companion Guide & FAQ**](https://santa-workshop.vercel.app/about.html) · [**Report a Bug**](https://github.com/TejaPriyan/Santa-Workshop/issues/new?template=bug_report.yml) · [**Request a Feature**](https://github.com/TejaPriyan/Santa-Workshop/issues/new?template=feature_request.yml)
+[**Launch Live Demo**](https://santa-workshop-wine.vercel.app) · [**Companion Guide & FAQ**](https://santa-workshop-wine.vercel.app/about.html) · [**Report a Bug**](https://github.com/TejaPriyan/Santa-Workshop/issues/new?template=bug_report.yml) · [**Request a Feature**](https://github.com/TejaPriyan/Santa-Workshop/issues/new?template=feature_request.yml)
 
 </div>
 
@@ -57,7 +57,7 @@ Click the compact **`Controls [?]`** pill in the top-right corner to expand the 
 
 ### Stream Overlay, Wishes, Tycoon & Audio Tips
 
-- **OBS / Wallpaper Engine:** Append `?mode=overlay` to the URL (e.g. `https://santa-workshop.vercel.app/?mode=overlay`) to hide the control drawer and display a minimal broadcast-friendly HUD.
+- **OBS / Wallpaper Engine:** Append `?mode=overlay` to the URL (e.g. `https://santa-workshop-wine.vercel.app/?mode=overlay`) to hide the control drawer and display a minimal broadcast-friendly HUD.
 - **Wish Gifts:** Open the **Wish** tab, type a recipient name (max 18 chars), pick a ribbon/wrap color swatch, and press **Send Gift**. Badges are rendered purely in local canvas memory and disposed when delivered.
 - **Tycoon Mode:** Enable **Tycoon Mode** in the **Tycoon** tab. When a jam occurs, click the flashing red alarm beacon directly in the 3D scene (or use **Fix Active Jam**) to clear it for bonus coins.
 - **Weather & Audio:** Audio stays muted/uninitialized until your first click or keypress (browser autoplay policy). Volume and mute preferences persist locally in `localStorage`.

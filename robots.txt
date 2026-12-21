@@ -1,5 +1,5 @@
 # robots.txt for Santa's Voxel Workshop
-# https://santa-workshop.vercel.app
+# https://santa-workshop-wine.vercel.app
 
 User-agent: *
 Allow: /
@@ -36,4 +36,4 @@ Allow: /
 User-agent: CCBot
 Allow: /
 
-Sitemap: https://santa-workshop.vercel.app/sitemap.xml
+Sitemap: https://santa-workshop-wine.vercel.app/sitemap.xml

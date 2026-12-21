@@ -21,7 +21,7 @@ body:
       label: Steps to reproduce
       description: Exact steps or keyboard shortcuts to reproduce the problem.
       placeholder: |
-        1. Open https://santa-workshop.vercel.app/
+        1. Open https://santa-workshop-wine.vercel.app/
         2. Press ...
         3. Observe ...
     validations:
