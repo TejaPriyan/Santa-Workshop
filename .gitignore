@@ -36,3 +36,6 @@ yarn-error.log*
 
 # Scratch source assets (keep only final optimized assets committed)
 assets/*-source.png
+
+# Local generated promo reels
+reel/
